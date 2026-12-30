@@ -1,6 +1,478 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Tanner, security and software engineering</title>
+<meta name="description" content="Pablo Tanner is finishing a Master's in Computer Science at ETH Zurich and works on security and software. The portfolio is a suitcase in an airport X-ray.">
+<meta property="og:title" content="Pablo Tanner, security and software engineering">
+<meta property="og:description" content="My portfolio, packed in a suitcase. You're working the scanner.">
+<meta property="og:url" content="https://pablotanner.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffc917'/%3E%3Cpath d='M12 11V8h8v3h5v14H7V11z' fill='%2316222b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
 <body>
-<p>pablotanner.github.io</p>
+
+<header class="sign">
+  <svg class="sign-icon" viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="6"/>
+    <path d="M12 50V14h40v36M8 50h48" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M27 28v-4h10v4h7v16H20V28z" fill="currentColor"/>
+  </svg>
+  <div>
+    <h1>Pablo Tanner</h1>
+    <p>Security and software engineering</p>
+  </div>
+  <a class="sign-link" href="#paperwork">Plain version
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+  </a>
+</header>
+
+<main>
+<div class="machine">
+
+  <section class="screen" id="screen" aria-label="X-ray of a suitcase. Each item inside is a button.">
+    <p class="readout" id="readout">12 items detected</p>
+
+    <svg class="xray" id="xray" viewBox="32 18 962 632" role="group" aria-label="Suitcase contents">
+      <defs>
+        <!-- Makes shapes denser at the rim and paler inside, like a real scan of a hollow object -->
+        <filter id="hollow" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+          <feColorMatrix in="b" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0" result="w"/>
+          <feComposite in="SourceGraphic" in2="w" operator="arithmetic" k1="-0.42" k2="1.1" k3="0" k4="0"/>
+        </filter>
+        <g id="key">
+          <path class="b t4" fill-rule="evenodd" d="M0 0a15 15 0 1 0 .1 0ZM0 7a5 5 0 1 0 .1 0Z"/>
+          <path class="b t4" d="M-4 28h8v24h8v6h-4v5h6v6h-10v8l-4 4-4-4z"/>
+        </g>
+      </defs>
+
+      <g id="bag">
+        <!-- Suitcase -->
+        <g class="case" aria-hidden="true">
+          <rect class="o t0" x="70" y="90" width="860" height="550" rx="54"/>
+          <rect class="ol t2" x="86" y="106" width="828" height="518" rx="42" stroke-width="7"/>
+          <rect class="bl t4" x="77" y="97" width="846" height="536" rx="49" stroke-width="6" stroke-dasharray="3 4"/>
+          <path class="bl t2" d="M90 300H944M90 432H944" stroke-width="10"/>
+          <path class="bl t3" d="M940 294h28q14 0 14 14v116q0 14-14 14h-28" stroke-width="13"/>
+          <path class="ol t4" d="M420 92V74q0-14 14-14h132q14 0 14 14v18" stroke-width="11"/>
+          <rect class="g t3" x="42" y="132" width="26" height="54" rx="9"/>
+          <rect class="g t3" x="42" y="544" width="26" height="54" rx="9"/>
+          <circle class="b t4" cx="55" cy="159" r="6"/>
+          <circle class="b t4" cx="55" cy="571" r="6"/>
+          <g transform="translate(588 66) rotate(7)">
+            <path class="ol t4" d="M-12 4C-2-6 8 0 16 8" stroke-width="3"/>
+            <path class="o t3" d="M12 8 26-8h156v34H26z"/>
+            <text class="tag-text" x="34" y="15">TANNER/PABLO</text>
+          </g>
+        </g>
+
+        <!-- Clothes and a charger: only there to make it look packed -->
+        <g class="clutter" aria-hidden="true">
+          <path class="o t1" d="M116 372C180 334 300 366 420 350S640 324 720 366 896 396 890 468 852 610 760 606 560 588 430 604 170 620 126 580 92 404 116 372Z"/>
+          <path class="o t0" d="M400 124C520 112 700 118 800 124S906 190 890 260 800 336 700 326 450 330 414 290 366 140 400 124Z"/>
+          <path class="ol t1" d="M150 402C260 440 320 386 430 412S600 470 700 420M170 590C260 556 380 596 480 570S700 560 850 586" stroke-width="5"/>
+          <path class="bl t3" d="M384 330C418 300 438 350 408 366S360 330 398 306 458 300 454 326" stroke-width="3"/>
+        </g>
+
+        <g class="item" data-item="router" data-kind="security">
+          <g transform="translate(122 122) rotate(-3 119 92)" filter="url(#hollow)">
+            <path class="b t3" d="M14 6q0-6 6-6t6 6l4 92H16zM210 6q0-6 6-6t6 6l2 92h-14z"/>
+            <path class="bl t4" d="M20 12v80M216 12v80" stroke-width="4"/>
+            <rect class="b t2" y="92" width="238" height="92" rx="14"/>
+            <rect class="b t1" x="5" y="97" width="228" height="82" rx="10"/>
+            <rect class="g t2" x="16" y="104" width="206" height="54" rx="3"/>
+            <path class="b t4" d="M20 160h24v20H20zM52 160h24v20H52zM80 160h24v20H80zM108 160h24v20h-24zM136 160h24v20h-24zM186 162h16v18h-16z"/>
+            <path class="b t3" d="M34 112h32v32H34zM128 112h26v26h-26zM168 114h42v10h-42zM168 130h42v10h-42z"/>
+            <path class="bl t4" d="M80 116h36M80 124h36M80 132h36M80 140h36" stroke-width="4"/>
+            <path class="bl t3" d="M20 98C24 112 30 104 34 118M216 98c0 14-4 10-6 18" stroke-width="3"/>
+          </g>
+          <rect class="hit" x="116" y="120" width="252" height="194"/>
+        </g>
+
+        <g class="item" data-item="camera" data-kind="built">
+          <g transform="translate(410 158) rotate(3 100 70)" filter="url(#hollow)">
+            <path class="ol t3" d="M4 44C-30 0 40-22 100-16S232 4 196 44" stroke-width="8"/>
+            <rect class="g t2" y="28" width="200" height="112" rx="12"/>
+            <path class="g t3" d="M66 28 82 4h36l16 24z"/>
+            <path class="g t4" d="M88 0h24v5H88zM20 19h26v9H20zM152 21h30v7h-30z"/>
+            <path class="o t2" d="M40 48h126v72H40z"/>
+            <path class="gl t3" d="M44 53h118M44 115h118" stroke-width="5" stroke-dasharray="4 4"/>
+            <rect class="g t3" x="10" y="42" width="30" height="84" rx="4"/>
+            <path class="g t4" d="M20 34h10v100H20z"/>
+            <rect class="g t3" x="164" y="42" width="24" height="84" rx="4"/>
+            <circle class="g t2" cx="102" cy="86" r="47"/>
+            <circle class="gl t4" cx="102" cy="86" r="40" stroke-width="5"/>
+            <circle class="gl t3" cx="102" cy="86" r="29" stroke-width="7"/>
+            <circle class="g t3" cx="102" cy="86" r="17"/>
+            <path class="gl t4" d="M102 69 116 78 116 94 102 103 88 94 88 78z" stroke-width="2.5"/>
+          </g>
+          <rect class="hit" x="402" y="138" width="216" height="166"/>
+        </g>
+
+        <g class="item" data-item="robot" data-kind="security">
+          <g transform="translate(650 144) rotate(4 55 85)" filter="url(#hollow)">
+            <path class="bl t4" d="M55 0v-14" stroke-width="4"/><circle class="b t4" cx="55" cy="-17" r="6"/>
+            <rect class="b t3" x="25" width="60" height="46" rx="7"/>
+            <circle class="b t4" cx="42" cy="18" r="7"/><circle class="b t4" cx="68" cy="18" r="7"/>
+            <path class="bl t4" d="M38 35h34" stroke-width="7" stroke-dasharray="4 3"/>
+            <path class="b t4" d="M45 46h20v8H45z"/>
+            <rect class="b t2" x="13" y="54" width="84" height="74" rx="8"/>
+            <circle class="bl t4" cx="42" cy="84" r="14" stroke-width="7" stroke-dasharray="5 3.8"/><circle class="b t4" cx="42" cy="84" r="4"/>
+            <circle class="bl t4" cx="68" cy="102" r="10" stroke-width="6" stroke-dasharray="4 3.85"/><circle class="b t4" cx="68" cy="102" r="3"/>
+            <path class="bl t3" d="M64 66l22 4-22 4 22 4-22 4" stroke-width="3"/>
+            <path class="b t3" d="M-6 66q0-8 8-8h6v52H2q-8 0-8-8zM102 58h6q8 0 8 8v36q0 8-8 8h-6z"/>
+            <path class="b t3" d="M24 132h24v32H24zM62 132h24v32H62z"/>
+            <path class="b t4" d="M16 164h34v11H16zM60 164h34v11H60z"/>
+            <path class="bl t4" d="M97 90h34" stroke-width="5"/>
+            <path class="bl t4" d="M131 90c4-22 22-18 20-6-1 5-10 6-20 6 10 0 19 1 20 6 2 12-16 16-20-6z" stroke-width="5"/>
+          </g>
+          <rect class="hit" x="636" y="120" width="162" height="204"/>
+        </g>
+
+        <g class="item" data-item="spray" data-kind="security">
+          <g transform="translate(816 126) rotate(3 35 105)" filter="url(#hollow)">
+            <rect class="b t1" x="13" width="44" height="36" rx="5"/>
+            <path class="b t4" d="M27 10h16v16H27zM32 26h6v12h-6z"/>
+            <path class="b t3" d="M5 54q0-16 16-16h28q16 0 16 16v148q0 8-8 8H13q-8 0-8-8z"/>
+            <path class="b t1" d="M11 56q0-12 12-12h24q12 0 12 12v142q0 6-6 6H17q-6 0-6-6z"/>
+            <path class="o t4" d="M11 128h48v70q0 6-6 6H17q-6 0-6-6z"/>
+            <path class="bl t4" d="M35 38c-2 60 10 110-8 156" stroke-width="3"/>
+            <circle class="b t4" cx="46" cy="194" r="7"/>
+            <ellipse class="b t4" cx="35" cy="92" rx="10" ry="15"/><circle class="b t4" cx="35" cy="73" r="6"/>
+            <path class="bl t4" d="M26 84l-10-7M44 84l10-7M25 93H13M45 93h12M27 102l-10 8M43 102l10 8M32 68l-5-7M38 68l5-7" stroke-width="3"/>
+          </g>
+          <rect class="hit" x="812" y="122" width="78" height="220"/>
+        </g>
+
+        <g class="item" data-item="laptop" data-kind="built">
+          <g transform="translate(118 336) rotate(-2 140 96) scale(.8)" filter="url(#hollow)">
+            <rect class="g t2" width="350" height="240" rx="14"/>
+            <rect class="g t1" x="5" y="5" width="340" height="230" rx="10"/>
+            <path class="b t4" d="M40 0h62v11H40zM248 0h62v11h-62z"/>
+            <path class="g t3" d="M20 20h196v28h-34v44H20z"/>
+            <path class="b t3" d="M34 30h30v30H34zM78 28h46v10H78zM78 44h46v10H78zM140 28h22v22h-22zM182 28h20v12h-20zM34 70h12v12H34zM54 70h12v12H54zM74 70h50v8H74z"/>
+            <circle class="b t2" cx="280" cy="56" r="33"/>
+            <circle class="bl t3" cx="280" cy="56" r="21" stroke-width="18" stroke-dasharray="5 5"/>
+            <circle class="b t4" cx="280" cy="56" r="8"/>
+            <path class="bl t3" d="M49 46C90 100 200 70 250 60" stroke-width="7"/>
+            <path class="gl t4" d="M22 110h308M22 126h308M22 142h308M22 158h84M244 158h86" stroke-width="11" stroke-dasharray="17 4"/>
+            <path class="g t4" d="M110 152h128v11H110z"/>
+            <path class="o t3" d="M20 180h32v44H20zM56 180h32v44H56zM92 180h32v44H92zM226 180h32v44h-32zM262 180h32v44h-32zM298 180h32v44h-32z"/>
+            <path class="bl t3" d="M18 178h108v48H18zM224 178h108v48H224z" stroke-width="3"/>
+            <rect class="gl t4" x="134" y="180" width="82" height="46" rx="4" stroke-width="3"/>
+            <path class="b t4" d="M8 8h6v6H8zM336 8h6v6h-6zM8 226h6v6H8zM336 226h6v6h-6z"/>
+          </g>
+          <rect class="hit" x="114" y="330" width="290" height="204"/>
+        </g>
+
+        <g class="item" data-item="phone" data-kind="me">
+          <g transform="translate(436 342) rotate(-9 39 90) scale(.92)" filter="url(#hollow)">
+            <path class="b t4" d="M9-24h10V8H9z"/>
+            <rect class="o t3" width="78" height="184" rx="18"/>
+            <rect class="o t2" x="5" y="5" width="68" height="174" rx="14"/>
+            <path class="ol t4" d="M28 13h22" stroke-width="4" stroke-dasharray="3 2"/>
+            <rect class="o t4" x="12" y="22" width="54" height="42" rx="3"/>
+            <path class="ol t4" d="M12 84h54M12 102h54M12 120h54M12 138h54" stroke-width="11" stroke-dasharray="14 6"/>
+            <path class="g t2" d="M16 70h46v98H16z"/>
+            <rect class="bl t3" x="18" y="92" width="42" height="66" rx="3" stroke-width="3"/>
+            <circle class="b t4" cx="39" cy="168" r="4"/>
+          </g>
+          <rect class="hit" x="424" y="314" width="94" height="204"/>
+        </g>
+
+        <g class="item" data-item="padlock" data-kind="security">
+          <g transform="translate(536 330)" filter="url(#hollow)">
+            <path class="bl t4" d="M17 56V30a25 25 0 0 1 50 0v26" stroke-width="11"/>
+            <rect class="b t3" y="50" width="84" height="74" rx="9"/>
+            <rect class="b t2" x="7" y="57" width="70" height="60" rx="5"/>
+            <path class="b t4" d="M42 72a9 9 0 0 1 5 16l4 18H33l4-18a9 9 0 0 1 5-16z"/>
+            <path class="bl t4" d="M14 66v22M22 66v16M62 66v18M70 66v24" stroke-width="3"/>
+            <circle class="bl t4" cx="112" cy="62" r="25" stroke-width="4"/>
+            <use href="#key" transform="translate(94 74) rotate(24)"/>
+            <use href="#key" transform="translate(112 80) rotate(-4)"/>
+            <use href="#key" transform="translate(128 74) rotate(-34)"/>
+          </g>
+          <rect class="hit" x="530" y="328" width="150" height="164"/>
+        </g>
+
+        <g class="item" data-item="passport" data-kind="me">
+          <g transform="translate(706 344) rotate(8 60 80) scale(.9)" filter="url(#hollow)">
+            <rect class="o t3" width="130" height="176" rx="9"/>
+            <rect class="o t2" x="6" y="5" width="120" height="166" rx="5"/>
+            <path class="o t4" d="M0 9q0-9 9-9v176q-9 0-9-9z"/>
+            <g class="ol t4" stroke-width="3">
+              <circle cx="67" cy="66" r="28"/>
+              <ellipse cx="67" cy="66" rx="12" ry="28"/>
+              <path d="M39 66h56M44 50h46M44 82h46"/>
+            </g>
+            <path class="ol t4" d="M36 112h62" stroke-width="6"/>
+            <rect class="bl t2" x="20" y="122" width="94" height="40" rx="4" stroke-width="2"/>
+            <rect class="bl t2" x="25" y="127" width="84" height="30" rx="3" stroke-width="2"/>
+            <rect class="b t4" x="56" y="133" width="22" height="18" rx="3"/>
+          </g>
+          <rect class="hit" x="696" y="340" width="140" height="176"/>
+        </g>
+
+        <g class="item" data-item="knife" data-kind="me">
+          <g transform="translate(124 546)" filter="url(#hollow)">
+            <g transform="rotate(-24 172 28)">
+              <path class="b t3" d="M168 18h84q24 2 32 18H168z"/><path class="bl t4" d="M182 23h54" stroke-width="3"/>
+            </g>
+            <rect class="o t4" width="196" height="54" rx="27"/>
+            <path class="b t3" d="M22 12h128q18 2 24 12H22zM24 30h110l14 10H24z"/>
+            <path class="bl t4" d="M14 27h168" stroke-width="3"/>
+            <path class="bl t4" d="M60 52c4 14 12 14 14 4s10-10 14 0 10 10 14 0 10-10 14 0 8 8 14 4" stroke-width="4"/>
+            <circle class="b t4" cx="20" cy="27" r="7"/><circle class="b t4" cx="176" cy="27" r="7"/><circle class="b t4" cx="98" cy="27" r="5"/>
+          </g>
+          <rect class="hit" x="120" y="512" width="274" height="106"/>
+        </g>
+
+        <g class="item" data-item="coins" data-kind="built">
+          <g transform="translate(408 538)" filter="url(#hollow)">
+            <circle class="g t3" cx="18" cy="24" r="18"/><circle class="gl t4" cx="18" cy="24" r="14" stroke-width="3"/>
+            <circle class="g t3" cx="44" cy="14" r="14"/><circle class="gl t4" cx="44" cy="14" r="10" stroke-width="3"/>
+            <circle class="g t3" cx="42" cy="42" r="19"/><circle class="gl t4" cx="42" cy="42" r="15" stroke-width="3"/>
+            <circle class="g t3" cx="72" cy="30" r="16"/><circle class="gl t4" cx="72" cy="30" r="12" stroke-width="3"/>
+            <circle class="g t3" cx="74" cy="56" r="12"/><circle class="gl t4" cx="74" cy="56" r="8" stroke-width="3"/>
+            <circle class="g t3" cx="14" cy="54" r="12"/><circle class="gl t4" cx="14" cy="54" r="8" stroke-width="3"/>
+          </g>
+          <rect class="hit" x="404" y="534" width="90" height="74"/>
+        </g>
+
+        <g class="item" data-item="handheld" data-kind="built">
+          <g transform="translate(512 508) rotate(4 90 55) scale(.84)" filter="url(#hollow)">
+            <path class="g t4" d="M68-12h76v44H68z"/>
+            <path class="bl t3" d="M76 26h60" stroke-width="8" stroke-dasharray="4 3"/>
+            <rect class="g t3" width="212" height="130" rx="24"/>
+            <rect class="g t1" x="5" y="5" width="202" height="120" rx="20"/>
+            <rect class="g t3" x="58" y="20" width="96" height="70" rx="5"/>
+            <rect class="bl t3" x="58" y="20" width="96" height="70" rx="5" stroke-width="3"/>
+            <path class="g t4" d="M24 38h13v13h13v13H37v13H24V64H11V51h13z"/>
+            <circle class="g t4" cx="184" cy="46" r="10"/><circle class="g t4" cx="170" cy="70" r="10"/>
+            <path class="gl t4" d="M22 94l12 12M30 90l12 12M14 98l12 12" stroke-width="3"/>
+            <path class="b t4" d="M58 98h44v16H58zM102 102h4v8h-4zM112 98h44v16h-44zM156 102h4v8h-4z"/>
+            <path class="gl t4" d="M50 57h8M154 46h20M154 70h6M80 90v8" stroke-width="2.5"/>
+          </g>
+          <rect class="hit" x="506" y="494" width="190" height="126"/>
+        </g>
+
+        <g class="item" data-item="badge" data-kind="me">
+          <g transform="translate(722 522)" filter="url(#hollow)">
+            <path class="ol t3" d="M66 2C40-70 90-120 140-96S196 10 150 22 60 10 70-14" stroke-width="9"/>
+            <path class="b t4" d="M58-4h16v18H58z"/>
+            <rect class="o t2" x="10" y="12" width="132" height="86" rx="7" transform="rotate(8 70 50)"/>
+            <rect class="o t3" y="10" width="132" height="86" rx="7"/>
+            <circle class="o t4" cx="32" cy="42" r="12"/>
+            <path class="o t4" d="M12 80c0-28 40-28 40 0z"/>
+            <path class="ol t4" d="M64 34h54M64 50h40M64 66h48" stroke-width="7"/>
+            <rect class="bl t3" x="66" y="76" width="22" height="13" rx="2" stroke-width="3"/>
+          </g>
+          <rect class="hit" x="716" y="520" width="146" height="102"/>
+        </g>
+      </g>
+
+      <g id="target" aria-hidden="true" hidden>
+        <path id="target-path" fill="none"/>
+        <g id="target-label"><rect height="28"/><text x="9" y="20"></text></g>
+      </g>
+    </svg>
+  </section>
+
+  <aside class="tray" aria-label="Inspection report">
+    <div class="slip" id="report" aria-live="polite">
+      <h2>This is my bag.</h2>
+      <p>I'm finishing my Master's in Computer Science at ETH Zurich, and I'm looking for a job in security or software engineering from March or April 2027.</p>
+      <p>You're working the scanner. Pick something in the bag to see what it is.</p>
+    </div>
+  </aside>
+
+  <ol class="checklist" id="checklist" aria-label="Items in the bag"></ol>
+
+  <div class="console" role="group" aria-label="Scanner controls">
+    <div class="keys" role="group" aria-label="Show items by type">
+      <button class="key" data-filter="all" aria-pressed="true">Everything</button>
+      <button class="key" data-filter="me" aria-pressed="false"><i class="cap cap-o"></i>About me</button>
+      <button class="key" data-filter="built" aria-pressed="false"><i class="cap cap-g"></i>Things I built</button>
+      <button class="key" data-filter="security" aria-pressed="false"><i class="cap cap-b"></i>Security</button>
+    </div>
+    <div class="keys">
+      <button class="key" id="negative" aria-pressed="false">Negative</button>
+    </div>
+    <div class="keys keys-verdict">
+      <button class="key" id="through">Let it through</button>
+      <button class="key key-hold" id="hold">Hold for interview</button>
+    </div>
+  </div>
+</div>
+
+<!-- The scanner prints its reports from these articles, so each text exists only once.
+     Anything with class="more" is left out of the report and only shown here. -->
+<section class="paperwork" id="paperwork">
+  <h2>Packing list</h2>
+  <p class="paperwork-intro">Everything in the bag, as plain text.</p>
+
+  <article id="plain-passport" data-name="Passport">
+    <p class="detected">Passport.</p>
+    <div class="body">
+      <h3>About me</h3>
+      <p>Most of what I do is about how things get attacked and how to stop it. In my thesis that's WiFi networks, and in my courses it was software and machine learning models. I've also worked as a frontend developer since 2023, alongside my studies.</p>
+      <ul>
+        <li><strong>MSc Computer Science, ETH Zurich</strong>, 2024 to spring 2027. Major in Secure and Reliable Systems, minor in Data Management.</li>
+        <li><strong>BSc Informatics, University of Zurich</strong>, 2021 to 2024. 5.4 out of 6, magna cum laude.</li>
+      </ul>
+      <p>I speak German, English and Spanish, and a bit of French. Outside of work I'm into fitness, martial arts, and movies.</p>
+    </div>
+  </article>
+
+  <article id="plain-badge" data-name="Staff badges">
+    <p class="detected">Staff badges.</p>
+    <div class="body">
+      <h3>Work</h3>
+      <h4>AXA Mobility Services</h4>
+      <p class="meta">Frontend developer, since September 2023</p>
+      <p>React in a small agile team, with some backend work.</p>
+      <h4>Plan Peak Engineering</h4>
+      <p class="meta">Consulting and development, since September 2024</p>
+      <p>Technical advice and custom software. Completed a project about  extracting data from temperature and humidity sensors and visualizing it in a dashboard in real time.</p>
+      <h4>Google Developer Group Zurich</h4>
+      <p class="meta">Core team, volunteer, October 2025 to July 2026</p>
+      <p>I managed sponsors and partnerships and helped organise events.</p>
+    </div>
+  </article>
+
+  <article id="plain-router" data-name="WiFi router">
+    <p class="detected">WiFi router.</p>
+    <div class="body">
+      <h3>Securing Android WiFi using GECKO</h3>
+      <p class="meta">Master's thesis in Prof. Adrian Perrig's Network Security Group, ETH Zurich.</p>
+      <p>People trust a WiFi network because its name fits the place, but anyone can copy a name. In my thesis, operators register their network for a location. Your device checks against that registration before you enter a password or card number.</p>
+      <p>I extended GECKO, a research public-key infrastructure that ties certificates to places, and built GECKOGuard, an Android prototype that checks the networks in range.</p>
+      <p>In my tests, fake copies of university and company networks got no logins from a protected device. Unprotected devices gave them up after as little as one tap. On open networks, the prototype still misses three of the attacks I tested.</p>
+      <ul class="more">
+        <li>The device can fetch the registration through the very network it is checking. An attacker can block the answer but can't forge it: all 354 manipulated answers were rejected.</li>
+        <li>On networks like eduroam, the device learns the genuine login server first and sends the password only there, also on every later reconnection.</li>
+        <li>In GECKO I added WiFi registrations, lookups that fetch only the certificate types a device needs, and records tied to a name instead of a place, for example for eduroam users.</li>
+        <li>I tested on real hardware, with a genuine network and an attacker's copy, and in 90 simulated scenarios. A check takes about a second on an open network.</li>
+      </ul>
+      <p class="links"><a href="https://pablotanner.github.io/GECKOWebsite/">Demo videos and explanation</a> <a href="https://github.com/netsec-ethz/GECKOWiFi">GECKOGuard code</a> <a href="https://github.com/netsec-ethz/geopki">GECKO code</a></p>
+    </div>
+  </article>
+
+  <article id="plain-padlock" data-name="Padlock and keys">
+    <p class="detected">Padlock.</p>
+    <div class="body">
+      <h3>Security labs</h3>
+      <p class="meta">Course assignments at ETH Zurich</p>
+      <ul>
+        <li>Designed and deployed a DDoS-resistant firewall in Go.</li>
+        <li>Attacked programs at assembly level, with Ghidra for the reverse engineering.</li>
+        <li>Extracted secret data from a simulated trusted execution environment through a malicious hypervisor.</li>
+        <li>Bypassed detectors and defences of image classifiers in PyTorch, and ran membership inference attacks.</li>
+      </ul>
+      <p hidden>I also do Hack The Box courses and ETH's capture-the-flag events (BjörnCTF). There's no code to link here because these are course assignments.</p>
+    </div>
+  </article>
+
+  <article id="plain-spray" data-name="Bug spray" data-prohibited="a can of bug spray">
+    <p class="detected">Insect spray, 400 ml.</p>
+    <div class="body">
+      <h3>Fuzzer for SQLite</h3>
+      <p class="meta">Automated Software Testing, ETH Zurich, spring 2026. Team of two.</p>
+      <p>We built a tool that generates random SQL queries and runs them against SQLite to find crashes, wrong error messages and wrong results. We measured its code coverage and speed, and packaged it in Docker.</p>
+      <p>The second part was about automatically shrinking a failing query to a minimal example (to make it easier to understand and fix).</p>
+    </div>
+  </article>
+
+  <article id="plain-robot" data-name="Wind-up robot">
+    <p class="detected">Toy robot.</p>
+    <div class="body">
+      <h3>Building and attacking language models</h3>
+      <p class="meta">Large Language Models, ETH Zurich, spring 2026. Individual assignments.</p>
+      <p>I added hidden watermarks to a language model's output and detected them. Then I attacked an unknown watermark through an API, so that marked text passes as unmarked. I also worked on recovering the secret banned terms behind an image generator's safety filter.</p>
+      <p>For the other assignments I implemented the core parts of a Transformer, worked on retrieval-augmented generation, measured how reliable a model's confidence is, and applied preference-based fine-tuning.</p>
+    </div>
+  </article>
+
+  <article id="plain-camera" data-name="Film camera">
+    <p class="detected">Camera.</p>
+    <div class="body">
+      <h3>Recognising emotions from faces</h3>
+      <p class="meta">Bachelor's thesis, University of Zurich, 2024. Grade 5.5 out of 6.</p>
+      <p>I compared different ways of combining facial features and embeddings to recognise emotions in photos. Everything ran in Docker on a remote server where my permissions were restricted.</p>
+      <p>Python, PyTorch, scikit-learn, cuML.</p>
+      <p class="links"><a href="https://github.com/pablotanner/emotion-recognition">Code</a></p>
+    </div>
+  </article>
+
+  <article id="plain-handheld" data-name="Handheld console">
+    <p class="detected">Handheld console.</p>
+    <div class="body">
+      <h3>Aino</h3>
+      <p class="meta">2D platformer (built using Monogame), Game Programming Laboratory, ETH Zurich, spring 2026.</p>
+      <p>The world has become a wasteland and Aino has to heal it, one seed at a time. You throw seeds and use the growing trees to boost yourself through tricky movement challenges. As the land heals, the corruption starts to fight back.</p>
+      <p class="links"><a href="https://gtc.inf.ethz.ch/education/game-programming-laboratory/previous-years/2026.html">More information</a></p>
+    </div>
+  </article>
+
+  <article id="plain-laptop" data-name="Laptop">
+    <p class="detected">Laptop (should have been in a separate tray).</p>
+    <div class="body">
+      <h3>Web apps</h3>
+      <h4>ETHOverflow</h4>
+      <p class="meta">VIScon hackathon, October 2024</p>
+      <p>A question and answer site for ETH students (like Stack Overflow). I wrote the entire React frontend, and the others worked on the backend.</p>
+      <p class="links"><a href="https://github.com/pablotanner/ETHOverflow-front">Frontend code</a> <a href="https://github.com/pablotanner/ETHOverflow-backend">Backend code</a></p>
+      <h4>RealtorRocket</h4>
+      <p class="meta">Personal project, 2024</p>
+      <p>An app for managing properties, tenants, leases and payments, with React, Express and PostgreSQL. It isn't finished and I no longer work on it.</p>
+      <p class="links"><a href="https://github.com/pablotanner/RealtorRocket">Code and screenshots</a></p>
+    </div>
+  </article>
+
+  <article id="plain-coins" data-name="Loose change">
+    <p class="detected">Loose change.</p>
+    <div class="body">
+      <h3>Small projects</h3>
+      <h4>NextPhysics</h4>
+      <p>A 2D physics engine in JavaScript.</p>
+      <p class="links"><a href="https://pablotanner.github.io/NextPhysics/">Try it in the browser</a> <a href="https://github.com/pablotanner/NextPhysics">Code</a></p>
+      <h4>GoBlockchain</h4>
+      <p>A small toy blockchain written in Go (runs on the command line).</p>
+      <p class="links"><a href="https://github.com/pablotanner/GoBlockchain">Code</a></p>
+    </div>
+  </article>
+
+  <article id="plain-knife" data-name="Pocket knife" data-prohibited="a pocket knife">
+    <p class="detected">Pocket knife with corkscrew.</p>
+    <div class="body">
+      <h3>Skills</h3>
+      <dl>
+        <dt>Programming</dt><dd>JavaScript, Python, C, as well as Go and Java</dd>
+        <dt>Security</dt><dd>Network and wireless security, public-key infrastructure, LLM security, threat modelling, reverse engineering, fuzzing</dd>
+        <dt>Machine learning</dt><dd>PyTorch, scikit-learn, Transformers, RAG, LLM evaluation and security</dd>
+        <dt>Web and data</dt><dd>Node.js, Express, REST, PostgreSQL</dd>
+        <dt>Tools</dt><dd>Docker, Git, Linux, Postman</dd>
+      </dl>
+    </div>
+  </article>
+
+  <article id="plain-phone" data-name="Mobile phone">
+    <p class="detected">Mobile phone.</p>
+    <div class="body">
+      <h3>Contact</h3>
+      <p>Write to me at <a href="mailto:mail@pablotanner.com">mail@pablotanner.com</a>.</p>
+      <p class="links"><a href="https://github.com/pablotanner">GitHub</a> <a href="https://www.linkedin.com/in/pablo-tanner-60977b3b">LinkedIn</a></p>
+    </div>
+  </article>
+</section>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>
