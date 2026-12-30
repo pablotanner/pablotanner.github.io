@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pablo Tanner, security and software engineering</title>
+<title>Portfolio</title>
 <meta name="description" content="Pablo Tanner is finishing a Master's in Computer Science at ETH Zurich and works on security and software. The portfolio is a suitcase in an airport X-ray.">
 <meta property="og:title" content="Pablo Tanner, security and software engineering">
 <meta property="og:description" content="My portfolio, packed in a suitcase. You're working the scanner.">
 <meta property="og:url" content="https://pablotanner.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffc917'/%3E%3Cpath d='M12 11V8h8v3h5v14H7V11z' fill='%2316222b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath fill-rule='evenodd' d='M11 17h13a10.5 10.5 0 0 1 0 21h-5v9h-8zM19 24.5v6h4.5a3 3 0 0 0 0-6zM36 17h18v7.5h-5V47h-8V24.5h-5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
@@ -19,17 +19,19 @@
 
 <header class="sign">
   <svg class="sign-icon" viewBox="0 0 64 64" aria-hidden="true">
-    <rect width="64" height="64" rx="6"/>
-    <path d="M12 50V14h40v36M8 50h48" fill="none" stroke="currentColor" stroke-width="4"/>
-    <path d="M27 28v-4h10v4h7v16H20V28z" fill="currentColor"/>
+    <rect width="64" height="64" fill="#000"/>
+    <path fill="#fff" fill-rule="evenodd" d="M11 17h13a10.5 10.5 0 0 1 0 21h-5v9h-8zM19 24.5v6h4.5a3 3 0 0 0 0-6zM36 17h18v7.5h-5V47h-8V24.5h-5z"/>
   </svg>
   <div>
     <h1>Pablo Tanner</h1>
     <p>Security and software engineering</p>
   </div>
-  <a class="sign-link" href="#paperwork">Plain version
+  <nav class="sign-links" aria-label="Quick links">
+    <a href="mailto:mail@pablotanner.com">mail@pablotanner.com</a>
+    <a href="#paperwork">View as list
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
   </a>
+  </nav>
 </header>
 
 <main>
@@ -286,8 +288,8 @@
 
   <aside class="tray" aria-label="Inspection report">
     <div class="slip" id="report" aria-live="polite">
-      <h2>This is my bag.</h2>
-      <p>I'm finishing my Master's in Computer Science at ETH Zurich, and I'm looking for a job in security or software engineering from March or April 2027.</p>
+      <h2>My luggage.</h2>
+      <p>I'm finishing my Master's in Computer Science at ETH Zurich. My thesis is about detecting and preventing malicious WiFi networks.</p>
       <p>You're working the scanner. Pick something in the bag to see what it is.</p>
     </div>
   </aside>
@@ -315,7 +317,7 @@
      Anything with class="more" is left out of the report and only shown here. -->
 <section class="paperwork" id="paperwork">
   <h2>Packing list</h2>
-  <p class="paperwork-intro">Everything in the bag, as plain text.</p>
+  <p class="paperwork-intro">Everything in the bag, as a list.</p>
 
   <article id="plain-passport" data-name="Passport">
     <p class="detected">Passport.</p>
@@ -414,9 +416,10 @@
     <p class="detected">Handheld console.</p>
     <div class="body">
       <h3>Aino</h3>
-      <p class="meta">2D platformer (built using Monogame), Game Programming Laboratory, ETH Zurich, spring 2026.</p>
-      <p>The world has become a wasteland and Aino has to heal it, one seed at a time. You throw seeds and use the growing trees to boost yourself through tricky movement challenges. As the land heals, the corruption starts to fight back.</p>
-      <p class="links"><a href="https://gtc.inf.ethz.ch/education/game-programming-laboratory/previous-years/2026.html">More information</a></p>
+      <p class="meta">2D platformer built with MonoGame. Game Programming Laboratory, ETH Zurich, spring 2026. 3rd place, Audience Award.</p>
+      <p>The world has become a wasteland and Aino has to heal it, one seed at a time. You throw seeds and use the trees that grow from them to boost yourself through tricky movement challenges. As the land heals, the corruption starts to fight back.</p>
+      <p>We were a team of six. I worked on game design, programming and pixel art.</p>
+      <p class="links"><a href="https://gtc.inf.ethz.ch/education/game-programming-laboratory/previous-years/2026.html">More about Aino and the course</a></p>
     </div>
   </article>
 

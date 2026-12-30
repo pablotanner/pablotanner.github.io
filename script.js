@@ -91,7 +91,7 @@ function select(item) {
   const content = [...paperwork.children].map((child) => child.cloneNode(true));
   content.forEach((node) => node.querySelectorAll('.more').forEach((more) => more.remove()));
   if (paperwork.querySelector('.more')) {
-    const rest = element('a', 'More about this in the plain version');
+    const rest = element('a', 'Read the full version');
     rest.href = `#${paperwork.id}`;
     const line = element('p', '');
     line.append(rest);
