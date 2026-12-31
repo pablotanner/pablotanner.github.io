@@ -145,9 +145,16 @@ function filterBy(kind) {
 
 filters.forEach((key) => key.addEventListener('click', () => filterBy(key.dataset.filter)));
 
-$('#negative').addEventListener('click', (event) => {
-  const on = screen_.classList.toggle('is-negative');
-  event.currentTarget.setAttribute('aria-pressed', on);
+function switchView() {
+  const negative = screen_.classList.toggle('is-negative');
+  $('#view-name').textContent = negative ? 'Normal view' : 'Negative view';
+}
+
+$('#view').addEventListener('click', () => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !document.startViewTransition) switchView();
+  // "ready" fails if the sweep gets skipped, for example by a second click. The view still changes.
+  else document.startViewTransition(switchView).ready.catch(() => {});
 });
 
 $('#hold').addEventListener('click', () => {

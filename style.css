@@ -33,6 +33,7 @@
   --radius-l: 10px;
   --quick: 0.2s;
   --print: 0.35s;
+  --sweep: 0.7s;
   --arrive: 1.5s;
   --leave: 1.1s;
   --belt: 1600px;
@@ -91,7 +92,6 @@ a { color: inherit; text-underline-offset: 0.2em; }
   border: var(--line) solid var(--ink);
   border-radius: var(--radius-l);
   background: var(--field);
-  transition: background-color var(--quick);
 }
 .screen.is-negative { background: var(--field-negative); }
 .readout {
@@ -103,6 +103,39 @@ a { color: inherit; text-underline-offset: 0.2em; }
   pointer-events: none;
 }
 .is-negative .readout { color: var(--field); }
+
+/* Switch between the normal and the negative view */
+.view {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: none;
+  color: var(--ink);
+  font: 0.75rem/1.4 var(--mono);
+  cursor: pointer;
+}
+.view svg { width: 3rem; border: 1px solid currentColor; border-radius: var(--radius-s); }
+.view span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.view:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+.view:hover svg { outline: 1px solid currentColor; }
+.view:focus-visible { outline-color: currentColor; outline-offset: calc(-1 * var(--line-thick)); }
+.is-negative .view { color: var(--field); }
+.view-field { fill: var(--field-negative); }
+.is-negative .view-field { fill: var(--field); }
+
+/* When switching, the new view sweeps across the screen. The rest of the page stays as it is */
+:root { view-transition-name: none; }
+.screen { view-transition-name: scan; }
+::view-transition-old(scan), ::view-transition-new(scan) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(scan) { animation: sweep var(--sweep) ease-in-out both; }
+@keyframes sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .xray {
   display: block;
   width: 100%;
@@ -132,7 +165,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .clutter { transition: opacity var(--quick); }
 #bag.is-filtered .item:not(.is-match) { opacity: 0.12; }
 #bag.is-filtered .clutter { opacity: 0.2; }
-.is-negative #bag { filter: invert(1) hue-rotate(180deg) brightness(1.25); }
+.is-negative #bag, .screen:not(.is-negative) .view-bag { filter: invert(1) hue-rotate(180deg) brightness(1.25); }
 
 /* Bag travel: in from the left, out to the right */
 .js #bag { transform: translateX(calc(-1 * var(--belt))); }
@@ -287,6 +320,12 @@ a { color: inherit; text-underline-offset: 0.2em; }
   /* As wide as possible, but the console always stays in view */
   .screen { width: 100%; aspect-ratio: 4 / 3; min-height: 24rem; max-height: calc(100dvh - 13rem); }
   .xray { position: absolute; inset: 0; height: 100%; padding: 1.75rem 0.75rem 0.75rem; }
+}
+
+@media (min-width: 80rem) {
+  .view { padding: 0.75rem; }
+  .view svg { width: 4.25rem; }
+  .view span { position: static; width: auto; height: auto; clip-path: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
