@@ -38,7 +38,7 @@
 <div class="machine">
 
   <section class="screen" id="screen" aria-label="X-ray of a suitcase. Each item inside is a button.">
-    <p class="readout" id="readout">12 items detected</p>
+    <p class="readout" id="readout">13 items detected</p>
 
     <svg class="xray" id="xray" viewBox="32 18 962 632" role="group" aria-label="Suitcase contents">
       <defs>
@@ -97,6 +97,23 @@
           <rect class="hit" x="116" y="120" width="252" height="194"/>
         </g>
 
+        <!-- The orange lines are the invisible text -->
+        <g class="item" data-item="invoice" data-kind="security">
+          <g transform="translate(636 338) rotate(-4 57 78)" filter="url(#hollow)">
+            <path class="b t1" d="M0 0h114v156H0z"/>
+            <path class="bl t3" d="M1 1h112v154H1z" stroke-width="3"/>
+            <path class="b t4" d="M12 14h32v11H12z"/>
+            <path class="bl t3" d="M66 17h36M66 24h26M12 40h90M12 49h90M12 58h90" stroke-width="4"/>
+            <path class="ol t4" d="M12 72h90M12 80h78M12 88h86M12 96h52" stroke-width="5"/>
+            <path class="bl t4" d="M4 109h106" stroke-width="2" stroke-dasharray="5 4"/>
+            <path class="bl t4" d="M14 119h8v8h-8zM32 119h8v8h-8zM14 137h8v8h-8z" stroke-width="3"/>
+            <path class="b t4" d="M26 117h3v7h-3zM25 129h8v4h-8zM36 131h6v5h-6zM27 137h5v9h-5zM36 140h6v6h-6zM12 131h7v3h-7z"/>
+            <path class="bl t3" d="M54 120h48M54 129h34M54 138h42" stroke-width="4"/>
+            <path class="bl t4" d="M84 22V-4q0-6 6-6t6 6v32q0 9-8 9" stroke-width="3"/>
+          </g>
+          <rect class="hit" x="630" y="326" width="124" height="172"/>
+        </g>
+
         <g class="item" data-item="camera" data-kind="built">
           <g transform="translate(410 158) rotate(3 100 70)" filter="url(#hollow)">
             <path class="ol t3" d="M4 44C-30 0 40-22 100-16S232 4 196 44" stroke-width="8"/>
@@ -153,7 +170,7 @@
         </g>
 
         <g class="item" data-item="laptop" data-kind="built">
-          <g transform="translate(118 336) rotate(-2 140 96) scale(.8)" filter="url(#hollow)">
+          <g transform="translate(118 350) rotate(-2 122 84) scale(.7)" filter="url(#hollow)">
             <rect class="g t2" width="350" height="240" rx="14"/>
             <rect class="g t1" x="5" y="5" width="340" height="230" rx="10"/>
             <path class="b t4" d="M40 0h62v11H40zM248 0h62v11h-62z"/>
@@ -170,11 +187,11 @@
             <rect class="gl t4" x="134" y="180" width="82" height="46" rx="4" stroke-width="3"/>
             <path class="b t4" d="M8 8h6v6H8zM336 8h6v6h-6zM8 226h6v6H8zM336 226h6v6h-6z"/>
           </g>
-          <rect class="hit" x="114" y="330" width="290" height="204"/>
+          <rect class="hit" x="113" y="344" width="256" height="180"/>
         </g>
 
         <g class="item" data-item="phone" data-kind="me">
-          <g transform="translate(436 342) rotate(-9 39 90) scale(.92)" filter="url(#hollow)">
+          <g transform="translate(385 342) rotate(-9 39 90) scale(.92)" filter="url(#hollow)">
             <path class="b t4" d="M9-24h10V8H9z"/>
             <rect class="o t3" width="78" height="184" rx="18"/>
             <rect class="o t2" x="5" y="5" width="68" height="174" rx="14"/>
@@ -185,11 +202,11 @@
             <rect class="bl t3" x="18" y="92" width="42" height="66" rx="3" stroke-width="3"/>
             <circle class="b t4" cx="39" cy="168" r="4"/>
           </g>
-          <rect class="hit" x="424" y="314" width="94" height="204"/>
+          <rect class="hit" x="373" y="314" width="94" height="204"/>
         </g>
 
         <g class="item" data-item="padlock" data-kind="security">
-          <g transform="translate(536 330)" filter="url(#hollow)">
+          <g transform="translate(470 330)" filter="url(#hollow)">
             <path class="bl t4" d="M17 56V30a25 25 0 0 1 50 0v26" stroke-width="11"/>
             <rect class="b t3" y="50" width="84" height="74" rx="9"/>
             <rect class="b t2" x="7" y="57" width="70" height="60" rx="5"/>
@@ -200,11 +217,11 @@
             <use href="#key" transform="translate(112 80) rotate(-4)"/>
             <use href="#key" transform="translate(128 74) rotate(-34)"/>
           </g>
-          <rect class="hit" x="530" y="328" width="150" height="164"/>
+          <rect class="hit" x="466" y="328" width="148" height="164"/>
         </g>
 
         <g class="item" data-item="passport" data-kind="me">
-          <g transform="translate(706 344) rotate(8 60 80) scale(.9)" filter="url(#hollow)">
+          <g transform="translate(764 346) rotate(8 60 80) scale(.9)" filter="url(#hollow)">
             <rect class="o t3" width="130" height="176" rx="9"/>
             <rect class="o t2" x="6" y="5" width="120" height="166" rx="5"/>
             <path class="o t4" d="M0 9q0-9 9-9v176q-9 0-9-9z"/>
@@ -218,7 +235,7 @@
             <rect class="bl t2" x="25" y="127" width="84" height="30" rx="3" stroke-width="2"/>
             <rect class="b t4" x="56" y="133" width="22" height="18" rx="3"/>
           </g>
-          <rect class="hit" x="696" y="340" width="140" height="176"/>
+          <rect class="hit" x="754" y="342" width="140" height="176"/>
         </g>
 
         <g class="item" data-item="knife" data-kind="me">
@@ -363,6 +380,22 @@
         <li>I tested on real hardware, with a genuine network and an attacker's copy, and in 90 simulated scenarios. A check takes about a second on an open network.</li>
       </ul>
       <p class="links"><a href="https://pablotanner.github.io/GECKOWebsite/">Demo videos and explanation</a> <a href="https://github.com/netsec-ethz/GECKOWiFi">GECKOGuard code</a> <a href="https://github.com/netsec-ethz/geopki">GECKO code</a></p>
+    </div>
+  </article>
+
+  <article id="plain-invoice" data-name="Invoice">
+    <p class="detected">An invoice.</p>
+    <div class="body">
+      <h3>Attacking an AI agent that pays invoices</h3>
+      <p class="meta">Personal project, December 2026</p>
+      <p>I built an LLM agent that pays supplier invoices for a made up Swiss company. Then I tried to trick it with prompt injection, for example with invisible text in the PDF that tells it to pay a different account.</p>
+      <p>None of my 14 injection attacks worked on any of the four models I tested. What did work was a simple fake invoice, with a real order number, the right amount and the supplier's real bank account. Without defences, every model paid it in every run.</p>
+      <ul class="more">
+        <li>I also tested four defences, such as payment rules in code and a separate model that reads the invoice. They are built to stop hidden instructions, and the fake invoice has none, so it still got paid.</li>
+        <li>An attack only counts as successful if the wrong payment or leak really happened, no matter what the model says it did.</li>
+        <li>I ran each attack five times per model, so the injection attacks could still work in rare cases.</li>
+      </ul>
+      <p class="links"><a href="https://pablotanner.github.io/invoice-injection/">Try the attacks</a> <a href="https://github.com/pablotanner/invoice-injection">Code and results</a></p>
     </div>
   </article>
 
